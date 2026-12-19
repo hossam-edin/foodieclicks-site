@@ -1356,10 +1356,10 @@ form.addEventListener('submit',function(e){
  var btn=document.getElementById('planSubmit');
  var note=document.getElementById('planFormNote');
  btn.disabled=true; btn.textContent='Sending...';
- fetch('https://formsubmit.co/ajax/support@foodieclicks-in.com',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify({
+ note.textContent='Sending your request...';
+ var controller=('AbortController' in window)?new AbortController():null;
+ var timer=controller?setTimeout(function(){controller.abort();},12000):null;
+ var payload={
    _subject:'Foodieclicks plan request: '+currentPlan,
    _template:'table',
    _captcha:'false',
@@ -1369,18 +1369,50 @@ form.addEventListener('submit',function(e){
    phone:phone.value.trim(),
    email:email.value.trim()||'-',
    message:'I would like to get the '+currentPlan+' plan. Please contact me with the details.'
-  })
+ };
+ var waText='Hello Foodieclicks, I would like to get the '+currentPlan+' plan.\n'
+  +'Name: '+payload.name+'\n'
+  +'Restaurant: '+payload.restaurant+'\n'
+  +'Phone / WhatsApp: '+payload.phone+'\n'
+  +'Email: '+payload.email+'\n'
+  +'Please contact me with the details.';
+ fetch('https://formsubmit.co/ajax/support@foodieclicks-in.com',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify(payload),
+  signal:controller?controller.signal:undefined
  }).then(function(r){return r.json();}).then(function(data){
+  if(timer)clearTimeout(timer);
   if(String(data.success)==='true'){
    form.reset();
    btn.textContent='Request sent \u2713';
-   note.textContent='Thank you — your request reached our team. We will contact you soon.';
+   note.textContent='';
+   var check=document.createElement('span');
+   check.setAttribute('aria-hidden','true');
+   check.textContent='\u2713';
+   check.style.display='inline-flex'; check.style.alignItems='center'; check.style.justifyContent='center';
+   check.style.width='30px'; check.style.height='30px'; check.style.borderRadius='50%';
+   check.style.background='#22c55e'; check.style.color='#fff'; check.style.fontSize='18px'; check.style.fontWeight='900';
+   check.style.marginRight='10px'; check.style.verticalAlign='middle'; check.style.flex='0 0 auto';
+   note.appendChild(check);
+   var sent=document.createElement('span');
+   sent.textContent='Your message has been sent. Thank you — your request reached our team. We will contact you soon.';
+   sent.style.color='#fff'; sent.style.fontWeight='700'; sent.style.verticalAlign='middle';
+   note.appendChild(sent);
   }else{
    throw new Error(data.message||'send failed');
   }
  }).catch(function(){
+  if(timer)clearTimeout(timer);
   btn.disabled=false; btn.textContent='Send my request';
-  note.textContent='Something went wrong sending. Please try again, or email support@foodieclicks-in.com.';
+  note.textContent='Sending is taking too long. Please try again, or send your request on WhatsApp: ';
+  var wa=document.createElement('a');
+  wa.href='https://wa.me/971501671798?text='+encodeURIComponent(waText);
+  wa.target='_blank'; wa.rel='noopener';
+  wa.textContent='Send on WhatsApp (+971 50 167 1798)';
+  wa.style.color='var(--amber)'; wa.style.fontWeight='800'; wa.style.textDecoration='underline'; wa.style.textUnderlineOffset='3px';
+  note.appendChild(wa);
+  note.appendChild(document.createTextNode('.'));
  });
 });
 })();
