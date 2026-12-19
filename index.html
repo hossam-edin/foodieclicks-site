@@ -552,6 +552,16 @@ img,video,svg,iframe{max-width:100%}
 .plan-form .form-note{margin:14px 0 0;font-size:13.5px;color:#93a5bc}
 @media(prefers-reduced-motion:reduce){.plan-card,.plan-form-wrap{transition:none}}
 video{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Mobile hero v2: video fully visible on top, text panel below (no overlay) */
+@media(max-width:700px){
+ .hero-video{aspect-ratio:auto;min-height:0;max-height:none;display:flex;flex-direction:column;background:var(--navy)}
+ .hero-video .nav{position:static;order:0}
+ .hero-video video{order:1;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ .hero-shade{display:none}
+ .glass{position:static;order:2;top:auto;bottom:auto;left:auto;right:auto;max-width:none;margin:16px;padding:22px;display:block;background:rgba(255,255,255,.06);backdrop-filter:none;-webkit-backdrop-filter:none}
+ .glass h1{font-size:32px;line-height:1.1}
+ .glass p{font-size:15.5px;line-height:1.55}
+}
 </style></head><body>
 
 <header id="home">
