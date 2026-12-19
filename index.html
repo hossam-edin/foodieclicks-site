@@ -30,6 +30,11 @@ header{position:relative;background:var(--navy);color:#fff;overflow:hidden}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}.stats b{font-size:52px;display:block;font-variant-numeric:tabular-nums}
 .flag{border:1px dashed var(--amber);border-radius:14px;padding:14px 18px;color:var(--amber);font-weight:700;margin-top:22px}
 .ad video{width:100%;aspect-ratio:1280/704;border-radius:22px;display:block;background:#000}
+.ad video.scan-order-video{aspect-ratio:16/9}
+.ad .watch-film{margin-top:44px}
+.ad h2+.watch-film{margin-top:6px}
+.ad .watch-film h3{margin:0 0 10px}
+.ad .watch-film p{margin:0 0 18px;max-width:760px}
 footer{background:var(--navy);color:#c7d2e0;padding:56px 0}footer img{height:42px}
 .contact-numbers{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 .contact-numbers a{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 16px 36px rgba(10,17,28,.25);transition:transform .25s,box-shadow .25s}
@@ -803,9 +808,16 @@ header[id],section[id]{scroll-margin-top:calc(var(--fc-header-h) + 12px)}
 </div></section>
 
 <section class="dark ad" id="watch"><div class="wrap">
- <div class="eyebrow">Watch</div><h2>From a paper menu to a <em>living one.</em></h2>
- <p>Press play and watch the journey: a paper menu that froze in time becomes a living one — scanned at the table, updated in seconds, and beautiful enough to make the decision for you. This is the only video on the page with sound.</p>
- <video controls preload="metadata" poster="assets/ad-cover.jpg" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"><source src="assets/ad.mp4" type="video/mp4"></video>
+ <div class="eyebrow">Watch</div><h2>Scan. Order. <em>Done.</em></h2>
+ <div class="watch-film">
+  <p>Friends arrive hungry, the table is full of stories, and nobody wants to wait for a menu to begin. One scan, the dishes appear, the order goes through, and the gathering stays a gathering. That is the small moment Foodieclicks is built for.</p>
+  <video class="scan-order-video" controls preload="metadata" playsinline poster="assets/scan-order-cover.jpg" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"><source src="assets/scan-order.mp4" type="video/mp4"></video>
+ </div>
+ <div class="watch-film">
+  <h3>From a paper menu to a <em>living one.</em></h3>
+  <p>Press play and watch the journey: a paper menu that froze in time becomes a living one — scanned at the table, updated in seconds, and beautiful enough to make the decision for you.</p>
+  <video controls preload="metadata" playsinline poster="assets/ad-cover.jpg" controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"><source src="assets/ad.mp4" type="video/mp4"></video>
+ </div>
 </div></section>
 
 
@@ -1511,7 +1523,7 @@ form.addEventListener('submit',function(e){
 })();
 </script>
 <script>
-/* Pause videos out of view; resume only muted autoplay videos (hero/scan), never the ad with sound */
+/* Pause videos out of view; resume only muted autoplay videos (hero/scan), never sound videos (scan-order/ad) */
 (function(){
  if(!('IntersectionObserver' in window))return;
  var videos=document.querySelectorAll('video');
