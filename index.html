@@ -514,6 +514,43 @@ img,video,svg,iframe{max-width:100%}
  .nav img{height:34px;width:auto;max-width:62vw;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
  .glass{top:84px}
 }
+
+/* ===== Plans ===== */
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch;margin-top:36px}
+@media(max-width:1020px){.plans-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plans-grid{grid-template-columns:1fr}}
+.plan-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e6ebf2;border-radius:20px;padding:28px 24px;box-shadow:0 18px 50px rgba(10,17,28,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.plan-card:hover{transform:translateY(-8px);border-color:var(--amber);box-shadow:0 28px 60px rgba(245,166,0,.25),0 18px 50px rgba(10,17,28,.12)}
+.plan-card.featured{background:var(--navy);color:#fff;border-color:var(--amber);box-shadow:0 28px 60px rgba(10,17,28,.3)}
+.plan-card h3{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+.plan-card .plan-tag{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a86e00;margin-bottom:18px}
+.plan-card.featured .plan-tag{color:var(--amber)}
+.plan-card ul{list-style:none;margin:0 0 24px;padding:0;line-height:1.5;font-size:15px}
+.plan-card ul li{padding:7px 0 7px 26px;position:relative;color:var(--mut)}
+.plan-card.featured ul li{color:#c7d2e0}
+.plan-card ul li::before{content:"✓";position:absolute;left:0;top:7px;color:var(--amber);font-weight:900}
+.plan-card ul li.inherit{font-weight:800;color:var(--ink)}
+.plan-card.featured ul li.inherit{color:#fff}
+.plan-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 22px;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:#fff;font:800 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s,transform .25s,box-shadow .25s}
+.plan-btn:hover,.plan-btn:focus-visible{background:var(--amber);border-color:var(--amber);color:var(--navy);transform:translateY(-2px);box-shadow:0 16px 36px rgba(245,166,0,.4)}
+.plan-card.featured .plan-btn{background:var(--amber);border-color:var(--amber);color:var(--navy)}
+.plan-card.featured .plan-btn:hover,.plan-card.featured .plan-btn:focus-visible{background:#fff;border-color:#fff}
+.plans-note{margin-top:26px;text-align:center;font-weight:700}
+.plan-form-wrap{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s cubic-bezier(.2,.8,.2,1),opacity .45s ease,margin .45s ease}
+.plan-form-wrap.open{max-height:900px;opacity:1;margin-top:34px}
+.plan-form{background:var(--navy);color:#fff;border-radius:24px;padding:34px;box-shadow:0 30px 70px rgba(10,17,28,.3);border-top:4px solid var(--amber)}
+.plan-form h3{margin:0 0 8px;font-size:26px}
+.plan-form h3 em{color:var(--amber)}
+.plan-form p{color:#c7d2e0;margin:0 0 22px}
+.plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.plan-fields{grid-template-columns:1fr}.plan-form{padding:26px 20px}}
+.plan-fields label{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.plan-fields input{width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:1px solid #2a3c58;background:#fff;color:var(--ink);font:500 16px Inter,system-ui,sans-serif}
+.plan-fields input:focus{outline:3px solid var(--amber);outline-offset:2px;border-color:var(--amber)}
+.plan-submit{margin-top:22px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:15px 32px;border-radius:999px;border:2px solid var(--amber);background:var(--amber);color:var(--navy);font:800 16px Inter,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s,transform .25s,box-shadow .25s}
+.plan-submit:hover,.plan-submit:focus-visible{background:#fff;border-color:#fff;transform:translateY(-2px);box-shadow:0 18px 40px rgba(245,166,0,.35)}
+.plan-form .form-note{margin:14px 0 0;font-size:13.5px;color:#93a5bc}
+@media(prefers-reduced-motion:reduce){.plan-card,.plan-form-wrap{transition:none}}
 </style></head><body>
 
 <header id="home">
@@ -691,10 +728,77 @@ img,video,svg,iframe{max-width:100%}
  <ul><li>One dashboard — menu, orders, money, stock and team connected</li><li>A living QR menu guests open in seconds, with nothing to download</li><li>AI Assistant, Art Box, AI Video Studio and daily posts built in</li><li>Food photography treated as craft, not decoration</li><li>Security, permissions and an audit trail from day one</li></ul></div>
 </div></section>
 
-<section class="dark ad" id="plans"><div class="wrap">
+<section class="dark ad" id="watch"><div class="wrap">
  <div class="eyebrow">Watch</div><h2>From a paper menu to a <em>living one.</em></h2>
  <p>Press play and watch the journey: a paper menu that froze in time becomes a living one — scanned at the table, updated in seconds, and beautiful enough to make the decision for you. This is the only video on the page with sound.</p>
  <video controls preload="metadata" poster="assets/ad-cover.jpg"><source src="assets/ad.mp4" type="video/mp4"></video>
+</div></section>
+
+
+<section class="light" id="plans"><div class="wrap">
+ <div class="eyebrow">Plans</div>
+ <h2>Choose what fits <em>your restaurant.</em></h2>
+ <p>Four plans for every stage of your restaurant journey — from a simple digital menu to a complete business management suite. Every plan includes a branded public menu link and QR code. Tell us which plan you like and we will reply by email with the details.</p>
+ <div class="plans-grid">
+  <div class="plan-card">
+   <h3>E-Menu</h3><div class="plan-tag">Start digital</div>
+   <ul>
+    <li>Restaurant profile</li>
+    <li>Digital menu</li>
+    <li>Menu categories</li>
+    <li>Public menu link</li>
+    <li>PDF menu export</li>
+   </ul>
+   <button type="button" class="plan-btn" data-plan="E-Menu" aria-expanded="false" aria-controls="planFormWrap">Get this plan</button>
+  </div>
+  <div class="plan-card">
+   <h3>Menu</h3><div class="plan-tag">Menu + photos</div>
+   <ul>
+    <li class="inherit">Everything in E-Menu</li>
+    <li>Free photo session</li>
+   </ul>
+   <button type="button" class="plan-btn" data-plan="Menu" aria-expanded="false" aria-controls="planFormWrap">Get this plan</button>
+  </div>
+  <div class="plan-card featured">
+   <h3>Growth</h3><div class="plan-tag">Run the operation</div>
+   <ul>
+    <li class="inherit">Everything in Menu, plus</li>
+    <li>Orders management</li>
+    <li>Accounting suite &amp; revenue tracking</li>
+    <li>Supplier payments &amp; staff advances</li>
+    <li>Bank withdrawals &amp; salary management</li>
+    <li>Dedicated account</li>
+   </ul>
+   <button type="button" class="plan-btn" data-plan="Growth" aria-expanded="false" aria-controls="planFormWrap">Get this plan</button>
+  </div>
+  <div class="plan-card">
+   <h3>Pro</h3><div class="plan-tag">The full suite</div>
+   <ul>
+    <li class="inherit">Everything in Growth, plus</li>
+    <li>Stock control &amp; analytics</li>
+    <li>Employee management &amp; AI tools</li>
+    <li>Daily Posts &amp; ArtBox</li>
+    <li>Free profile branding &amp; photo session</li>
+    <li>Dedicated account manager</li>
+   </ul>
+   <button type="button" class="plan-btn" data-plan="Pro" aria-expanded="false" aria-controls="planFormWrap">Get this plan</button>
+  </div>
+ </div>
+ <p class="plans-note">All plans include: branded menu link &middot; QR code &middot; WhatsApp button &middot; mobile-first design &middot; real-time updates.</p>
+ <div class="plan-form-wrap" id="planFormWrap">
+  <form class="plan-form" id="planForm" novalidate>
+   <h3>Get the <em id="planFormPlan">E-Menu</em> plan</h3>
+   <p>Leave your details and send — it opens your email app with everything filled in, addressed to our team. We reply by email with the plan details.</p>
+   <div class="plan-fields">
+    <div><label for="pfName">Your name *</label><input id="pfName" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
+    <div><label for="pfRestaurant">Restaurant name</label><input id="pfRestaurant" name="restaurant" type="text" autocomplete="organization" placeholder="Restaurant name"></div>
+    <div><label for="pfPhone">Phone / WhatsApp *</label><input id="pfPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+971 ..."></div>
+    <div><label for="pfEmail">Email</label><input id="pfEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+   </div>
+   <button type="submit" class="plan-submit">Send by email</button>
+   <p class="form-note">Your email app will open with the message ready — just press send there.</p>
+  </form>
+ </div>
 </div></section>
 
 <section class="yellow" id="contact"><div class="wrap">
@@ -1215,6 +1319,52 @@ if("IntersectionObserver" in window){
     });
   }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
   io.observe(nums[0].closest('.stats') || nums[0]);
+})();
+</script>
+
+<script>
+/* ===== Plans: Get this plan -> simple form -> mailto ===== */
+(function(){
+"use strict";
+var wrap=document.getElementById('planFormWrap');
+var form=document.getElementById('planForm');
+var planLabel=document.getElementById('planFormPlan');
+if(!wrap||!form)return;
+var currentPlan='E-Menu';
+document.querySelectorAll('.plan-btn[data-plan]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  currentPlan=btn.getAttribute('data-plan');
+  planLabel.textContent=currentPlan;
+  document.querySelectorAll('.plan-btn[data-plan]').forEach(function(b){b.setAttribute('aria-expanded',b===btn?'true':'false');});
+  wrap.classList.add('open');
+  setTimeout(function(){
+   wrap.scrollIntoView({behavior:'smooth',block:'center'});
+   var first=document.getElementById('pfName');
+   if(first&&!first.value)first.focus({preventScroll:true});
+  },80);
+ });
+});
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('pfName');
+ var restaurant=document.getElementById('pfRestaurant');
+ var phone=document.getElementById('pfPhone');
+ var email=document.getElementById('pfEmail');
+ if(!name.value.trim()){name.focus();name.reportValidity&&name.reportValidity();return;}
+ if(!phone.value.trim()){phone.focus();phone.reportValidity&&phone.reportValidity();return;}
+ if(email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.focus();email.reportValidity&&email.reportValidity();return;}
+ var subject='Foodieclicks plan request: '+currentPlan;
+ var lines=[
+  'Hello Foodieclicks team,','',
+  'I would like to get the '+currentPlan+' plan. Please send me the details.','',
+  'Name: '+name.value.trim(),
+  'Restaurant: '+(restaurant.value.trim()||'-'),
+  'Phone / WhatsApp: '+phone.value.trim(),
+  'Email: '+(email.value.trim()||'-'),'',
+  'Thank you.'
+ ];
+ window.location.href='mailto:support@foodieclicks-in.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+});
 })();
 </script>
 </body></html>
