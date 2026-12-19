@@ -491,9 +491,20 @@ body.fc-modal-open{overflow:hidden}
 footer a{display:inline-block;padding:10px 8px;margin:2px 0;font-size:16px}
 footer p{line-height:1.7}
 @media(max-width:640px){
- .fc-chat-btn{right:16px;bottom:16px;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}
- .fc-chat-label{display:none}
+ .fc-chat-btn{right:16px;bottom:16px;width:56px!important;height:56px!important;min-width:56px;padding:0!important;justify-content:center;border-radius:50%}
+ .fc-chat-btn .fc-chat-label{display:none!important}
  footer{padding-bottom:104px}
+}
+/* Mobile hero: keep wordmark clear of the glass panel */
+@media(max-width:700px){
+ .hero-video{min-height:680px}
+ .nav{padding:16px}
+ .nav img{height:30px;width:auto;max-width:58vw;object-fit:contain}
+ .glass{top:76px;bottom:16px;left:16px;right:16px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+ .glass .eyebrow{margin-bottom:10px}
+ .glass h1{font-size:34px;line-height:1.08;margin-bottom:14px}
+ .glass p{font-size:15.5px;line-height:1.55}
+ .hero-cta{align-self:flex-start;margin-top:18px}
 }
 </style></head><body>
 
