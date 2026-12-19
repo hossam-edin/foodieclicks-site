@@ -620,6 +620,11 @@ header[id],section[id]{scroll-margin-top:calc(var(--fc-header-h) + 12px)}
  /* nav was in-flow on mobile; reserve its height so the video is not hidden under the fixed bar */
  .hero-video{padding-top:var(--fc-header-h)}
 }
+
+/* ===== Hero text without glass frame (approved 2026-12-19) ===== */
+.glass{background:transparent!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;padding:0!important}
+.glass .eyebrow,.glass h1,.glass p{text-shadow:0 2px 18px rgba(10,17,28,.85),0 1px 4px rgba(10,17,28,.9)}
+@media(max-width:700px){.glass{background:transparent!important;margin:20px 16px 24px!important;padding:0!important}}
 </style></head><body>
 
 <header id="home">
