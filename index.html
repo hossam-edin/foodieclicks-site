@@ -788,15 +788,15 @@ img,video,svg,iframe{max-width:100%}
  <div class="plan-form-wrap" id="planFormWrap">
   <form class="plan-form" id="planForm" novalidate>
    <h3>Get the <em id="planFormPlan">E-Menu</em> plan</h3>
-   <p>Leave your details and send — it opens your email app with everything filled in, addressed to our team. We reply by email with the plan details.</p>
+   <p>Leave your details and press send — your request comes straight to our team. We will contact you with the plan details.</p>
    <div class="plan-fields">
     <div><label for="pfName">Your name *</label><input id="pfName" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
     <div><label for="pfRestaurant">Restaurant name</label><input id="pfRestaurant" name="restaurant" type="text" autocomplete="organization" placeholder="Restaurant name"></div>
     <div><label for="pfPhone">Phone / WhatsApp *</label><input id="pfPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+971 ..."></div>
     <div><label for="pfEmail">Email</label><input id="pfEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
    </div>
-   <button type="submit" class="plan-submit">Send by email</button>
-   <p class="form-note">Your email app will open with the message ready — just press send there.</p>
+   <button type="submit" class="plan-submit" id="planSubmit">Send my request</button>
+   <p class="form-note" id="planFormNote" role="status" aria-live="polite">One tap — no email app, no WhatsApp needed.</p>
   </form>
  </div>
 </div></section>
@@ -1323,7 +1323,7 @@ if("IntersectionObserver" in window){
 </script>
 
 <script>
-/* ===== Plans: Get this plan -> simple form -> mailto ===== */
+/* ===== Plans: Get this plan -> simple form -> direct email to support inbox ===== */
 (function(){
 "use strict";
 var wrap=document.getElementById('planFormWrap');
@@ -1353,17 +1353,35 @@ form.addEventListener('submit',function(e){
  if(!name.value.trim()){name.focus();name.reportValidity&&name.reportValidity();return;}
  if(!phone.value.trim()){phone.focus();phone.reportValidity&&phone.reportValidity();return;}
  if(email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.focus();email.reportValidity&&email.reportValidity();return;}
- var subject='Foodieclicks plan request: '+currentPlan;
- var lines=[
-  'Hello Foodieclicks team,','',
-  'I would like to get the '+currentPlan+' plan. Please send me the details.','',
-  'Name: '+name.value.trim(),
-  'Restaurant: '+(restaurant.value.trim()||'-'),
-  'Phone / WhatsApp: '+phone.value.trim(),
-  'Email: '+(email.value.trim()||'-'),'',
-  'Thank you.'
- ];
- window.location.href='mailto:support@foodieclicks-in.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+ var btn=document.getElementById('planSubmit');
+ var note=document.getElementById('planFormNote');
+ btn.disabled=true; btn.textContent='Sending...';
+ fetch('https://formsubmit.co/ajax/support@foodieclicks-in.com',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({
+   _subject:'Foodieclicks plan request: '+currentPlan,
+   _template:'table',
+   _captcha:'false',
+   plan:currentPlan,
+   name:name.value.trim(),
+   restaurant:restaurant.value.trim()||'-',
+   phone:phone.value.trim(),
+   email:email.value.trim()||'-',
+   message:'I would like to get the '+currentPlan+' plan. Please contact me with the details.'
+  })
+ }).then(function(r){return r.json();}).then(function(data){
+  if(String(data.success)==='true'){
+   form.reset();
+   btn.textContent='Request sent \u2713';
+   note.textContent='Thank you — your request reached our team. We will contact you soon.';
+  }else{
+   throw new Error(data.message||'send failed');
+  }
+ }).catch(function(){
+  btn.disabled=false; btn.textContent='Send my request';
+  note.textContent='Something went wrong sending. Please try again, or email support@foodieclicks-in.com.';
+ });
 });
 })();
 </script>
