@@ -1056,7 +1056,22 @@ img,video{max-width:100%}
  .dish img{height:76px!important}
 }
 </style>
-</head><body>
+<style>
+/* ai-panel-mobile-rtl-fix-2026-12-20 */
+.fc-chat,.fc-chat *{box-sizing:border-box}
+.fc-chat{max-width:calc(100vw - 24px)}
+.fc-msgs,.fc-chips,.fc-form{min-width:0;max-width:100%}
+.fc-msg{max-width:min(86%,100%);overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.fc-chips{overflow-x:auto;overscroll-behavior-x:contain}
+.fc-form input{min-width:0;width:100%}
+@media(max-width:640px){
+ .fc-chat,html[dir="rtl"] .fc-chat{left:12px!important;right:12px!important;width:auto!important;max-width:none!important;bottom:84px;height:min(580px,calc(100dvh - 104px))}
+ .fc-msgs{padding:16px 12px 8px}
+ .fc-msg{max-width:88%}
+ .fc-chips{padding:10px 12px 4px}
+ .fc-form{padding:12px 12px 14px}
+}
+</style></head><body>
 
 <header id="home">
  <div class="hero-video">
