@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[Condensed preview] Foodieclicks — Perfect Dining Flow</title>
+<title>Foodieclicks — Perfect Dining Flow</title>
 <style>
 :root{--navy:#0a111c;--navy2:#111c2e;--amber:#f5a600;--white:#fff;--ink:#16202f;--mut:#5b6a7d}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
@@ -631,7 +631,7 @@ header[id],section[id]{scroll-margin-top:calc(var(--fc-header-h) + 12px)}
 .glass .eyebrow,.glass h1,.glass p{text-shadow:0 2px 18px rgba(10,17,28,.85),0 1px 4px rgba(10,17,28,.9)}
 @media(max-width:700px){.glass{background:transparent!important;margin:20px 16px 24px!important;padding:0!important}}
 
-/* ===== Condensed trial preview (not live) ===== */
+/* ===== Condensed layout ===== */
 section{padding:54px 0}
 section h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
 section .eyebrow{margin-bottom:10px}
@@ -674,11 +674,10 @@ img.shot{width:100%;height:auto} /* never crop the food photo to save space */
 .plan-card{padding:22px}
 .contact-action{padding:20px}
 footer{padding:38px 0}
-.condensed-badge{position:fixed;left:14px;bottom:14px;z-index:999;background:rgba(10,17,28,.92);color:#f5a600;border:1px solid rgba(245,166,0,.7);border-radius:999px;padding:7px 12px;font:600 12px/1.2 system-ui,sans-serif;pointer-events:none}
 @media(max-width:980px){section{padding:44px 0}.ai-cards{grid-template-columns:1fr;align-items:start}.ai-cards>.card{height:auto}.grid2{gap:26px}}
-@media(max-width:700px){section{padding:38px 0}.card{padding:17px}.condensed-badge{left:8px;bottom:8px;font-size:10px;padding:5px 9px}}
+@media(max-width:700px){section{padding:38px 0}.card{padding:17px}}
 
-/* ===== Condensed QA pass: alignment fixes (preview only) ===== */
+/* ===== Condensed QA pass: alignment fixes ===== */
 /* contact: columns must fit the wrap and all three keys share one baseline */
 .contact-actions{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1132px}
 .contact-action{padding:0}
@@ -703,7 +702,7 @@ footer{padding:38px 0}
 #ai,#about{box-shadow:inset 0 1px 0 rgba(10,17,28,.09)}
 /* hero text clears the fixed nav on tablet */
 @media(min-width:701px) and (max-width:980px){.glass{top:100px}}
-/* footer last line clears the fixed badge + chat pill at page bottom */
+/* footer last line clears the fixed chat pill at page bottom */
 footer{padding:38px 0 96px}
 </style></head><body>
 
@@ -1626,4 +1625,4 @@ form.addEventListener('submit',function(e){
  videos.forEach(function(v){io.observe(v);});
 })();
 </script>
-<div class="condensed-badge"></div></body></html>
+</body></html>
