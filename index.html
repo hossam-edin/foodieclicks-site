@@ -1101,9 +1101,63 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
  .dropmenu-body{transform:translateY(6px)}
  .dropmenu-body .card{transform:translateY(8px)}
 }
+
+/* fade-smooth-2026-12-20: Get this plan, cards and keys appear by a calm fade, never a fast jump */
+.plan-form-wrap{visibility:hidden;transform:translateY(16px);transition:max-height 1.15s cubic-bezier(.22,.61,.21,1),opacity .95s ease .12s,transform 1s cubic-bezier(.22,.61,.21,1) .08s,margin .8s ease,visibility 0s linear 1.15s!important}
+.plan-form-wrap.open{visibility:visible;transform:none;transition:max-height 1.15s cubic-bezier(.22,.61,.21,1),opacity .95s ease .12s,transform 1s cubic-bezier(.22,.61,.21,1) .08s,margin .8s ease,visibility 0s!important}
+.plan-btn,.plan-submit,.dropmenu-key,.dropmenu-close,.theme-chip,.hero-cta{transition:background .45s ease,color .45s ease,transform .5s cubic-bezier(.22,.61,.21,1),box-shadow .5s ease,opacity .45s ease!important}
+.plan-btn:active,.plan-submit:active,.dropmenu-key:active,.dropmenu-close:active{transform:scale(.985)}
+.plan-card{transition:transform .55s cubic-bezier(.22,.61,.21,1),box-shadow .55s ease,border-color .45s ease!important}
+.plan-card:hover{transform:translateY(-4px)!important}
+.card{transition:transform .55s cubic-bezier(.22,.61,.21,1),box-shadow .5s ease,border-color .45s ease,opacity .8s ease!important}
+.reveal{transition:opacity .95s ease var(--d,0ms),transform .95s cubic-bezier(.22,.61,.21,1) var(--d,0ms)!important}
+.reveal[data-rv="left"]{transform:translateX(-14px)}
+.reveal[data-rv="right"]{transform:translateX(14px)}
+.reveal[data-rv="top"]{transform:translateY(-12px)}
+.reveal[data-rv="up"]{transform:translateY(14px)}
+.reveal[data-rv="zoom"]{transform:scale(.985) translateY(8px)}
+.reveal.in{transform:none}
+/* Drop-menu keys: slower panel, body and cards fade in with a small stagger */
+.dropmenu-panel{transition:grid-template-rows 1.15s cubic-bezier(.22,.61,.21,1)!important}
+.dropmenu-arrow{transition:transform .9s cubic-bezier(.22,.61,.21,1)!important}
+.dropmenu-body{transform:translateY(8px);transition:opacity .95s ease .18s,transform 1.05s cubic-bezier(.22,.61,.21,1) .12s!important}
+.dropmenu.is-open .dropmenu-body{transform:none}
+.dropmenu-body .card{transform:translateY(10px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,.61,.21,1),box-shadow .5s ease!important}
+.dropmenu.is-open .dropmenu-body .card{transform:none}
+.dropmenu.is-open .dropmenu-body .card:nth-child(2){transition-delay:.07s}
+.dropmenu.is-open .dropmenu-body .card:nth-child(3){transition-delay:.14s}
+.dropmenu.is-open .dropmenu-body .card:nth-child(4){transition-delay:.21s}
+.dropmenu.is-open .dropmenu-body .card:nth-child(n+5){transition-delay:.28s}
+/* Card pop-up: fade first, only a whisper of rise; no bounce */
+.fc-backdrop{transition:opacity .75s ease,visibility 0s linear .75s!important}
+.fc-backdrop.open{transition:opacity .75s ease,visibility 0s!important}
+.fc-modal{opacity:0;transform:translateY(12px) scale(.985);transition:opacity .85s ease,transform .95s cubic-bezier(.22,.61,.21,1)!important}
+.fc-backdrop.open .fc-modal{opacity:1;transform:none}
+@keyframes magRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fc-backdrop.open .mag-icon{animation:magRise .85s .05s both}
+.fc-backdrop.open .mag-kicker{animation:magRise .85s .12s both}
+.fc-backdrop.open .mag-title{animation:magRise .9s .18s both}
+.fc-backdrop.open .mag-rule{animation:magRise .85s .24s both}
+.fc-backdrop.open .story-lead{animation:magRise .9s .22s both}
+.fc-backdrop.open .story-points li{animation:magRise .85s .3s both}
+.fc-backdrop.open .story-benefit{animation:magRise .9s .38s both}
+/* Other keys/panels follow the same calm fade */
+.mobile-menu{transform:translateY(-6px);transition:opacity .55s ease,transform .6s cubic-bezier(.22,.61,.21,1),visibility 0s linear .55s!important}
+.nav.menu-open .mobile-menu{transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.22,.61,.21,1),visibility 0s!important}
+.fc-chat{transform:translateY(14px) scale(.98);transition:opacity .65s ease,transform .7s cubic-bezier(.22,.61,.21,1),visibility 0s linear .65s!important}
+.fc-chat.open{transform:none;transition:opacity .65s ease,transform .7s cubic-bezier(.22,.61,.21,1),visibility 0s!important}
+@media(max-width:640px){
+ .dropmenu-panel{transition-duration:1.3s!important}
+ .dropmenu-body{transform:translateY(6px)}
+ .dropmenu-body .card{transform:translateY(8px)}
+ .plan-form-wrap{transform:translateY(12px)}
+ .plan-form-wrap.open{transform:none}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto!important}
- .reveal,.dropmenu-panel,.dropmenu-body,.dropmenu-body .card,.dropmenu-arrow{transition:none!important;transform:none!important;opacity:1!important}
+ .reveal,.dropmenu-panel,.dropmenu-body,.dropmenu-body .card,.dropmenu-arrow,.plan-form-wrap,.plan-card,.card,.fc-backdrop,.fc-modal,.mobile-menu,.fc-chat{transition:none!important;transform:none!important}
+ .reveal,.dropmenu-body,.dropmenu-body .card,.plan-form-wrap.open{opacity:1!important}
+ .fc-backdrop.open .mag-icon,.fc-backdrop.open .mag-kicker,.fc-backdrop.open .mag-title,.fc-backdrop.open .mag-rule,.fc-backdrop.open .story-lead,.fc-backdrop.open .story-points li,.fc-backdrop.open .story-benefit{animation:none!important}
 }
 </style><style>/* notes-fix-2026-12-20: one language switch, visible everywhere */.nav .lang-pill{display:inline-flex!important;align-items:center;gap:2px;flex:0 0 auto;direction:ltr;background:rgba(10,17,28,.72);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;margin-inline-start:14px}.nav .lang-pill a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:800;line-height:1;color:#eef2f7;text-decoration:none;white-space:nowrap}.nav .lang-pill a.on{background:var(--amber);color:var(--navy)}@media(max-width:980px){.nav .lang-pill{margin-inline-start:auto}}@media(max-width:480px){.nav .lang-pill a{padding:5px 7px;font-size:11.5px;min-height:32px}}</style></head><body>
 
@@ -1911,12 +1965,13 @@ document.querySelectorAll('.plan-btn[data-plan]').forEach(function(btn){
   currentPlan=btn.getAttribute('data-plan');
   planLabel.textContent=currentPlan;
   document.querySelectorAll('.plan-btn[data-plan]').forEach(function(b){b.setAttribute('aria-expanded',b===btn?'true':'false');});
+  var wasOpen=wrap.classList.contains('open');
   wrap.classList.add('open');
   setTimeout(function(){
-   if(window.__fcSmoothTo)window.__fcSmoothTo(wrap,{block:'center'});
-   var first=document.getElementById('pfName');
-   if(first&&!first.value&&window.matchMedia('(pointer:fine)').matches)first.focus({preventScroll:true});
-  },80);
+   var focusFirst=function(){var first=document.getElementById('pfName');if(first&&!first.value&&window.matchMedia('(pointer:fine)').matches)first.focus({preventScroll:true});};
+   if(window.__fcSmoothTo)window.__fcSmoothTo(wrap,{block:'center',duration:wasOpen?1200:1500,done:focusFirst});
+   else focusFirst();
+  },wasOpen?140:620);
  });
 });
 form.addEventListener('submit',function(e){
@@ -2109,7 +2164,7 @@ function cancel(){if(raf){cancelAnimationFrame(raf);raf=null;}}
 ["wheel","touchstart","keydown"].forEach(function(ev){
  window.addEventListener(ev,function(){cancel();},{passive:true});
 });
-function animateTo(targetY,done){
+function animateTo(targetY,done,customDuration){
  cancel();
  var maxY=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
  targetY=Math.max(0,Math.min(targetY,maxY));
@@ -2117,7 +2172,7 @@ function animateTo(targetY,done){
  var dist=targetY-startY;
  if(reduced||Math.abs(dist)<2){window.scrollTo(0,targetY);if(done)done();return;}
  /* Duration grows gently with distance and is capped: long trips never race, short hops never crawl */
- var duration=Math.min(1150,Math.max(480,Math.abs(dist)*0.42));
+ var duration=customDuration||Math.min(1400,Math.max(650,Math.abs(dist)*0.55));
  var start=null;
  function step(ts){
   if(!start)start=ts;
@@ -2135,7 +2190,7 @@ function scrollToEl(el,opts){
  var y=rect.top+(window.scrollY||window.pageYOffset);
  if(opts.block==="center"){y=y-(window.innerHeight-rect.height)/2;}
  else{y=y-headerOffset();}
- animateTo(y,opts.done);
+ animateTo(y,opts.done,opts.duration);
 }
 window.__fcSmoothTo=scrollToEl;
 window.__fcSmoothY=animateTo;
