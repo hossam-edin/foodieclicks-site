@@ -1348,6 +1348,40 @@ img,video{max-width:100%}
  .fc-chips{padding:10px 12px 4px}
  .fc-form{padding:12px 12px 14px}
 }
+</style><style id="ux-smooth-2026-12-20">
+/* App-like motion: JS owns scrolling so distance/duration are controlled; no native fast jumps */
+html{scroll-behavior:auto!important;scroll-padding-top:calc(var(--fc-header-h,82px) + 18px)}
+body{overflow-anchor:none}
+section[id],header[id],#contact,.dropmenu{scroll-margin-top:calc(var(--fc-header-h,82px) + 18px)!important;overflow-anchor:none}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Gentler reveals: content settles in, never flies across the screen */
+.reveal{transition-duration:.75s!important}
+.reveal[data-rv="left"]{transform:translateX(-24px)}
+.reveal[data-rv="right"]{transform:translateX(24px)}
+.reveal[data-rv="top"]{transform:translateY(-20px)}
+.reveal[data-rv="up"]{transform:translateY(24px)}
+.reveal[data-rv="zoom"]{transform:scale(.97) translateY(12px)}
+.reveal.in{transform:none}
+/* Drop menus: one calm, continuous opening; small stagger only */
+.dropmenu-panel{transition:grid-template-rows .9s cubic-bezier(.22,.61,.21,1)!important}
+.dropmenu-arrow{transition:transform .7s cubic-bezier(.22,.61,.21,1)!important}
+.dropmenu-body{transform:translateY(8px);transition:opacity .7s ease .1s,transform .8s cubic-bezier(.22,.61,.21,1) .08s!important}
+.dropmenu.is-open .dropmenu-body{transform:none}
+.dropmenu-body .card{transform:translateY(10px);transition:opacity .65s ease,transform .75s cubic-bezier(.22,.61,.21,1),box-shadow .35s!important}
+.dropmenu.is-open .dropmenu-body .card{transform:none}
+.dropmenu.is-open .dropmenu-body .card:nth-child(2){transition-delay:.05s}
+.dropmenu.is-open .dropmenu-body .card:nth-child(3){transition-delay:.1s}
+.dropmenu.is-open .dropmenu-body .card:nth-child(4){transition-delay:.15s}
+.dropmenu.is-open .dropmenu-body .card:nth-child(n+5){transition-delay:.2s}
+@media(max-width:640px){
+ .dropmenu-panel{transition-duration:1s!important}
+ .dropmenu-body{transform:translateY(6px)}
+ .dropmenu-body .card{transform:translateY(8px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .reveal,.dropmenu-panel,.dropmenu-body,.dropmenu-body .card,.dropmenu-arrow{transition:none!important;transform:none!important;opacity:1!important}
+}
 </style></head><body dir="rtl" lang="ar">
 
 <header id="home" dir="rtl" lang="ar">
@@ -2151,9 +2185,9 @@ document.querySelectorAll('.plan-btn[data-plan]').forEach(function(btn){
   document.querySelectorAll('.plan-btn[data-plan]').forEach(function(b){b.setAttribute('aria-expanded',b===btn?'true':'false');});
   wrap.classList.add('open');
   setTimeout(function(){
-   wrap.scrollIntoView({behavior:'smooth',block:'center'});
+   if(window.__fcSmoothTo)window.__fcSmoothTo(wrap,{block:'center'});
    var first=document.getElementById('pfName');
-   if(first&&!first.value)first.focus({preventScroll:true});
+   if(first&&!first.value&&window.matchMedia('(pointer:fine)').matches)first.focus({preventScroll:true});
   },80);
  });
 });
@@ -2308,7 +2342,6 @@ form.addEventListener('submit',function(e){
   function setOpen(open){
     wrap.classList.toggle('is-open',open);
     key.setAttribute('aria-expanded',open?'true':'false');
-    if(!open){wrap.scrollIntoView({behavior:'smooth',block:'start'});}
   }
   key.addEventListener('click',function(){setOpen(!wrap.classList.contains('is-open'));});
   closeBtn.addEventListener('click',function(){setOpen(false);});
@@ -2334,4 +2367,113 @@ form.addEventListener('submit',function(e){
  });
 })();
 </script>
-</body></html>
+<script id="ux-smooth-js-2026-12-20">
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var raf=null;
+function headerOffset(){
+ var nav=document.querySelector(".hero-video .nav")||document.querySelector("header .nav")||document.querySelector(".nav");
+ var h=nav?nav.getBoundingClientRect().height:82;
+ return Math.round(h+18);
+}
+function cancel(){if(raf){cancelAnimationFrame(raf);raf=null;}}
+["wheel","touchstart","keydown"].forEach(function(ev){
+ window.addEventListener(ev,function(){cancel();},{passive:true});
+});
+function animateTo(targetY,done){
+ cancel();
+ var maxY=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ targetY=Math.max(0,Math.min(targetY,maxY));
+ var startY=window.scrollY||window.pageYOffset;
+ var dist=targetY-startY;
+ if(reduced||Math.abs(dist)<2){window.scrollTo(0,targetY);if(done)done();return;}
+ /* Duration grows gently with distance and is capped: long trips never race, short hops never crawl */
+ var duration=Math.min(1150,Math.max(480,Math.abs(dist)*0.42));
+ var start=null;
+ function step(ts){
+  if(!start)start=ts;
+  var t=Math.min(1,(ts-start)/duration);
+  var e=t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; /* easeInOutCubic */
+  window.scrollTo(0,startY+dist*e);
+  if(t<1){raf=requestAnimationFrame(step);}
+  else{raf=null;if(done)done();}
+ }
+ raf=requestAnimationFrame(step);
+}
+function scrollToEl(el,opts){
+ opts=opts||{};
+ var rect=el.getBoundingClientRect();
+ var y=rect.top+(window.scrollY||window.pageYOffset);
+ if(opts.block==="center"){y=y-(window.innerHeight-rect.height)/2;}
+ else{y=y-headerOffset();}
+ animateTo(y,opts.done);
+}
+window.__fcSmoothTo=scrollToEl;
+window.__fcSmoothY=animateTo;
+/* Anchors: close the mobile menu first, then one controlled glide to the section */
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+ if(!a)return;
+ var id=a.getAttribute("href");
+ if(!id||id.length<2)return;
+ var target=document.getElementById(decodeURIComponent(id.slice(1)));
+ if(!target)return;
+ e.preventDefault();
+ var nav=document.querySelector(".nav.menu-open");
+ var wasOpen=!!nav;
+ if(nav){
+  nav.classList.remove("menu-open");
+  var btn=document.getElementById("menuBtn");
+  if(btn)btn.setAttribute("aria-expanded","false");
+ }
+ setTimeout(function(){
+  scrollToEl(target,{done:function(){
+   try{history.pushState(null,"",id);}catch(err){}
+   if(!target.hasAttribute("tabindex"))target.setAttribute("tabindex","-1");
+   target.focus({preventScroll:true});
+  }});
+ },wasOpen?90:0);
+});
+/* Drop menus: opening glides the key into reading position; closing first glides back to the key, then collapses, so the page never snaps */
+var bypass=false;
+document.addEventListener("click",function(e){
+ if(bypass)return;
+ var key=e.target.closest?e.target.closest(".dropmenu-key"):null;
+ var closeBtn=e.target.closest?e.target.closest(".dropmenu-close"):null;
+ var wrap=(key||closeBtn)?(key||closeBtn).closest(".dropmenu"):null;
+ if(!wrap)return;
+ var realKey=wrap.querySelector(".dropmenu-key");
+ var isOpen=wrap.classList.contains("is-open");
+ if(closeBtn||(key&&isOpen)){
+  var rect=wrap.getBoundingClientRect();
+  var targetY=rect.top+(window.scrollY||window.pageYOffset)-headerOffset();
+  if(Math.abs((window.scrollY||0)-targetY)>24){
+   e.preventDefault();e.stopPropagation();
+   animateTo(targetY,function(){
+    bypass=true;realKey.click();bypass=false;
+   });
+  }
+  return;
+ }
+ if(key&&!isOpen){
+  /* Let the existing handler open it, then settle the key under the header if it sits too low/high */
+  setTimeout(function(){
+   var r=realKey.getBoundingClientRect();
+   if(r.top>window.innerHeight*0.5||r.top<headerOffset()-4){
+    scrollToEl(wrap);
+   }
+  },60);
+ }
+},true);
+/* Arriving with a #hash: land at the correct offset immediately, no visible jump afterwards */
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+if(location.hash&&location.hash.length>1){
+ var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ if(t)requestAnimationFrame(function(){
+  var y=t.getBoundingClientRect().top+(window.scrollY||0)-headerOffset();
+  window.scrollTo(0,Math.max(0,y));
+ });
+}
+})();
+</script></body></html>
